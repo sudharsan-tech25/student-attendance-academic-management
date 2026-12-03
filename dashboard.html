@@ -5,6 +5,7 @@
     <title>Student Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <nav>
@@ -14,19 +15,44 @@
     <a href="dashboard.html">Dashboard</a>
 </nav>
 
-<h2>Student Dashboard</h2>
-
 <div class="dashboard">
-    <h3>Welcome, Student!</h3>
+
+    <h2>Student Dashboard</h2>
+
+    <h3 id="welcome">Welcome, Student!</h3>
+
     <p>Welcome to the Online Course Application.</p>
 
     <h3>My Courses</h3>
+
     <p>No courses enrolled yet.</p>
 
     <a href="courses.html">
         <button>Explore Courses</button>
     </a>
+
+    <br><br>
+
+    <button onclick="logout()">Logout</button>
+
 </div>
+
+<script>
+
+let name = localStorage.getItem("studentName");
+
+if (name) {
+    document.getElementById("welcome").innerText =
+        "Welcome, " + name + "!";
+}
+
+function logout() {
+    localStorage.removeItem("studentName");
+    alert("Logged out successfully!");
+    window.location.href = "login.html";
+}
+
+</script>
 
 </body>
 </html>
