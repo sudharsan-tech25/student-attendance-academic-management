@@ -1,16 +1,54 @@
-{% extends "base.html" %}
-{% block title %}Courses{% endblock %}
-{% block content %}
-<div class="page-title"><div><p class="eyebrow">MANAGEMENT</p><h1>Courses</h1><p>Maintain course codes and course details.</p></div></div>
-<section class="panel"><h2>Add a course</h2>
-<form method="post" class="form-grid">
-<label>Course code<input name="course_code" required placeholder="e.g. 23DBMS"></label>
-<label>Course name<input name="course_name" required placeholder="Course name"></label>
-<label>Semester<input name="semester" type="number" min="1" max="12" required value="3"></label>
-<div class="form-submit"><button type="submit">Add course</button></div>
-</form></section>
-<section class="panel"><div class="panel-head"><h2>Course list</h2><span>{{ courses|length }} records</span></div>
-<div class="table-wrap"><table><thead><tr><th>ID</th><th>Code</th><th>Course name</th><th>Semester</th><th>Action</th></tr></thead><tbody>
-{% for c in courses %}<tr><td>{{ c.course_id }}</td><td>{{ c.course_code }}</td><td>{{ c.course_name }}</td><td>{{ c.semester }}</td><td><form method="post" action="{{ url_for('delete_course', course_id=c.course_id) }}" onsubmit="return confirm('Delete this course and related records?')"><button class="danger small" type="submit">Delete</button></form></td></tr>{% else %}<tr><td colspan="5" class="empty">No courses yet.</td></tr>{% endfor %}
-</tbody></table></div></section>
-{% endblock %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Courses</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="login.html">Login</a>
+    <a href="dashboard.html">Dashboard</a>
+</nav>
+
+<h2>Available Courses</h2>
+
+<div class="course">
+    <h3>Python Programming</h3>
+    <p>Learn Python from basics to advanced.</p>
+    <button onclick="enroll('Python Programming')">
+        Enroll
+    </button>
+</div>
+
+<div class="course">
+    <h3>Web Development</h3>
+    <p>Learn HTML, CSS and JavaScript.</p>
+    <button onclick="enroll('Web Development')">
+        Enroll
+    </button>
+</div>
+
+<div class="course">
+    <h3>Java Programming</h3>
+    <p>Learn Java programming fundamentals.</p>
+    <button onclick="enroll('Java Programming')">
+        Enroll
+    </button>
+</div>
+
+<div class="course">
+    <h3>Data Science</h3>
+    <p>Learn data analysis and visualization.</p>
+    <button onclick="enroll('Data Science')">
+        Enroll
+    </button>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
